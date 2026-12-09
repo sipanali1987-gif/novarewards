@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>NovaRewards – Oyun Ödül Platformu</title>
+<meta name="description" content="Oyun görevlerini tamamla, puan kazan. Gerçek ödeme demo modundadır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#0a0b12;--s1:#12141f;--s2:#1a1d2e;--bd:#2a2e45;--tx:#eceefb;--mu:#8b90b0;--ac:#7c5cff;--ac2:#22d3ee;--ok:#34d399;--wa:#fbbf24;--er:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1d6b55,transparent),radial-gradient(700px 400px at -10% 20%,#0e4a5a44,transparent),var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:78px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0a0b12ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;perspective:300px}.logo span{color:var(--ac2)}
+.cube{width:22px;height:22px;position:relative;transform-style:preserve-3d;animation:sp 9s linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid var(--ac2);background:#7c5cff40}
+.cube i:nth-child(1){transform:translateZ(11px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(11px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(11px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(11px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(11px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(11px)}
+@keyframes sp{to{transform:rotateX(360deg) rotateY(360deg)}}
+.pill{background:var(--s2);border:1px solid var(--bd);padding:6px 12px;border-radius:99px;font-weight:700}
+.demo{background:#fbbf2418;color:var(--wa);font-size:12px;text-align:center;padding:6px 10px;border-bottom:1px solid #fbbf2433}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:17px;margin:18px 0 8px}
+.card{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px #0006}
+.card.tilt:hover{transform:perspective(700px) rotateX(2deg) rotateY(-3deg) translateY(-2px);box-shadow:0 18px 40px #7c5cff30}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mu{color:var(--mu);font-size:13px}.tag{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--bd);white-space:nowrap}
+.ok{color:var(--ok);border-color:#34d39955}.wa{color:var(--wa);border-color:#fbbf2455}.er{color:var(--er);border-color:#f8717155}
+button,.btn{background:linear-gradient(135deg,var(--ac),#5b8cff);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+button.g{background:var(--s2);border:1px solid var(--bd)}button.s{min-height:36px;padding:6px 12px;font-size:13px}button:disabled{opacity:.45}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:12px;font:inherit;margin:6px 0;min-height:44px}
+label.c{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mu);margin:8px 0}label.c input{width:auto;min-height:0;margin-top:3px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0b12f2;backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+nav a{flex:1;text-align:center;font-size:11px;color:var(--mu);cursor:pointer;padding:4px 0}nav a i{display:block;font-style:normal;font-size:20px}nav a.on{color:var(--ac2)}
+.bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.sp{border:1px dashed #22d3ee66;background:#22d3ee0d}.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.tabs button{white-space:nowrap}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}#modal .card{max-width:420px;width:100%}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ac);padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}
+.auth{max-width:420px;margin:8vh auto 0;padding:16px}.auth .logo{justify-content:center;font-size:26px;margin-bottom:6px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+</style></head>
+<body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));</script>
+</body></html>
